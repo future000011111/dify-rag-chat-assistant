@@ -83,7 +83,7 @@ ACCOUNTS = {
         'app_id': os.getenv('TEST_APP_ID', ''),
         'app_secret': os.getenv('TEST_APP_SECRET', ''),
     },
-    # 你的真实公众号（个人主体未认证订阅号）
+  
     # ⚠️ 个人未认证订阅号没有客服消息接口权限，只能走「被动回复」或「秒回+链接」
     'gh_028a9a0c0c2e': {
         'app_id': os.getenv('REAL_APP_ID', ''),
