@@ -80,13 +80,13 @@ app = Flask(__name__)
 ACCOUNTS = {
     # 测试号（mp.weixin.qq.com/debug 沙盒）—— 有客服消息接口权限，课件效果可演示
     'gh_test_sandbox': {
-        'app_id': os.getenv('TEST_APP_ID', 'wxf38ad0390b3e7508'),
-        'app_secret': os.getenv('TEST_APP_SECRET', 'aa1247b5ab2022804022569c2f4c3b7b'),
+        'app_id': os.getenv('TEST_APP_ID', ''),
+        'app_secret': os.getenv('TEST_APP_SECRET', ''),
     },
     # 你的真实公众号（个人主体未认证订阅号）
     # ⚠️ 个人未认证订阅号没有客服消息接口权限，只能走「被动回复」或「秒回+链接」
     'gh_028a9a0c0c2e': {
-        'app_id': os.getenv('REAL_APP_ID', 'wxd98a4b48510663cd'),
+        'app_id': os.getenv('REAL_APP_ID', ''),
         'app_secret': os.getenv('REAL_APP_SECRET', ''),   # ← 需要从公众号后台获取
     },
 }
@@ -94,10 +94,10 @@ ACCOUNTS = {
 KNOWN_NO_PUSH = {'gh_028a9a0c0c2e'}
 
 # 兼容旧配置的默认值（单号场景 / 路由表查不到时兜底）
-APP_ID = os.getenv('WECHAT_APP_ID', 'wxf38ad0390b3e7508')
-APP_SECRET = os.getenv('WECHAT_APP_SECRET', 'aa1247b5ab2022804022569c2f4c3b7b')
-TOKEN = os.getenv('WECHAT_TOKEN', 'AAAAAAAA')  # 与公众号后台消息推送配置里的Token一致
-ENCODING_AES_KEY = os.getenv('WECHAT_AES_KEY', 'IG9ylZ098LjggqpwgewR7phvzF6kov7bDOsISSRVVCM')
+APP_ID = os.getenv('WECHAT_APP_ID', '')
+APP_SECRET = os.getenv('WECHAT_APP_SECRET', '')
+TOKEN = os.getenv('WECHAT_TOKEN', '')  # 与公众号后台消息推送配置里的Token一致
+ENCODING_AES_KEY = os.getenv('WECHAT_AES_KEY', '')
 
 
 def account_of(to_user):
@@ -106,7 +106,7 @@ def account_of(to_user):
 
 # Dify 工作流API配置（在Dify应用设置中查看）
 # 「家享智能客服-工作流版」是 Chatflow，用 /v1/chat-messages 接口
-DIFY_API_KEY = os.getenv('DIFY_API_KEY', 'app-fujmomtizMsbCJXGRocl0QLt')
+DIFY_API_KEY = os.getenv('DIFY_API_KEY', 'app')
 DIFY_CHAT_URL = 'http://192.168.18.161/v1/chat-messages'
 # 若要调用普通工作流应用（如课件里的"客服小助手"），改用：
 # DIFY_WORKFLOW_URL = 'http://192.168.18.161/v1/workflows/run'
@@ -148,7 +148,7 @@ def _auto_public_base(fallback):
     return fallback
 
 
-PUBLIC_BASE = os.getenv('PUBLIC_BASE') or _auto_public_base('http://56c37974.r6.cpolar.cn')
+PUBLIC_BASE = os.getenv('PUBLIC_BASE') or _auto_public_base('')
 # 服务器监听配置：微信要求回调端口 80/443，本机由 cpolar 做端口映射，本地可用任意端口
 HOST = '0.0.0.0'
 PORT = 5000
