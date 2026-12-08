@@ -1,5 +1,5 @@
 """
-微信公众号智能客服后端 wechat_public_bot.py（课件任务 3.4 同款结构）
+微信公众号智能客服后端 wechat_public_bot.py
 ====================================================================
 运行环境：Windows + Python 3.10.9（PyCharm 项目 pythonProject）
 依赖安装：pip install flask requests wechatpy pycryptodome -i https://pypi.tuna.tsinghua.edu.cn/simple
@@ -40,7 +40,7 @@ from xml.etree import ElementTree as ET
 import requests
 from flask import Flask, request, make_response
 
-# 课件要求使用 wechatpy 做加解密；若未安装则退回自实现，保证代码一定能跑
+# 使用 wechatpy 做加解密；若未安装则退回自实现，保证代码一定能跑
 try:
     from wechatpy.crypto import WeChatCrypto
     CRYPTO_LIB = "wechatpy"
@@ -108,7 +108,7 @@ def account_of(to_user):
 # 「家享智能客服-工作流版」是 Chatflow，用 /v1/chat-messages 接口
 DIFY_API_KEY = os.getenv('DIFY_API_KEY', 'app')
 DIFY_CHAT_URL = 'http://192.168.18.161/v1/chat-messages'
-# 若要调用普通工作流应用（如课件里的"客服小助手"），改用：
+# 若要调用普通工作流应用，改用：
 # DIFY_WORKFLOW_URL = 'http://192.168.18.161/v1/workflows/run'
 
 # 模型选择（配合 Dify 工作流里的「本地 / 云端」双分支）：
